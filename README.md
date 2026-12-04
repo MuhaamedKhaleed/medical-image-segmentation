@@ -9,6 +9,10 @@ Strict local image/mask validation and explicit CPU U-Net training. Missing mask
 - The 2-epoch `real_data.py` route is only a wiring check (Dice ~0.07).
 - 24 tests, 96% statement coverage (tiny-width U-Net forward/train/reload, mask/dimension/split guards). Coverage is not medical accuracy.
 
+## Live demo
+
+Try it in the browser: https://nuclei-segmentation-unet.streamlit.app/ (code: https://github.com/MuhaamedKhaleed/nuclei-segmentation-demo). Upload a grayscale microscopy image, or use the built-in test-field examples with their ground truth. The trained weights are hosted for demo use at https://huggingface.co/muhamedkhaleed/nuclei-unet (a free Kaggle CPU run, 66 s: test Dice 0.8957, development Dice 0.8918). This is the same tiny U-Net (8 base filters, 64x64 input) on BBBC039 nuclei, not the original brain MRI; the test fields were used during development, so it is a demo and not a benchmark. Not a diagnostic device.
+
 ## Quickstart (fresh clone, about 1 minute)
 
 Needs Python 3.11 or 3.12 (locked wheels have no 3.13+ build), internet for the first install/downloads, ~2 GB free RAM.
@@ -27,7 +31,7 @@ Output: `seg-out/best.keras` (trained U-Net), `report.json` (Dice) and `test-pre
 - Patient-disjoint splitting is only as correct as the supplied IDs; duplicate image content at different paths is not detected. Consent, deidentification and licensing review are required before using real medical data.
 - Default full-size training (input 128, base filters 64) preserves the original U-Net and can consume substantial RAM/time; demo runs reduce it explicitly.
 - Verified on Linux x86_64; the container runs data checks only (no TensorFlow). Free hosted CI covers tests, lint, CLI and Docker build.
-- No patient data, models or datasets are published; no release or deployment.
+- No patient data or datasets are published. Demo weights for the microscopy U-Net are on Hugging Face only (link above), not in this repository.
 
 ## License
 
