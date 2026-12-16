@@ -9,9 +9,23 @@ Strict local image/mask validation and explicit CPU U-Net training. Missing mask
 - The 2-epoch `real_data.py` route is only a wiring check (Dice ~0.07).
 - 24 tests, 96% statement coverage (tiny-width U-Net forward/train/reload, mask/dimension/split guards). Coverage is not medical accuracy.
 
+![Development Dice by epoch](docs/figures/seg-dice-curve.png)
+
+The recorded 40-epoch CPU run behind the numbers above (`docs/quality-output.json`). Dice is 0 until the model starts predicting nuclei at all, then climbs; the dashed line is the official-test score.
+
 ## Live demo
 
-Try it in the browser: https://nuclei-segmentation-unet.streamlit.app/ (code: https://github.com/MuhaamedKhaleed/nuclei-segmentation-demo). Upload a grayscale microscopy image, or use the built-in test-field examples with their ground truth. The trained weights are hosted for demo use at https://huggingface.co/muhamedkhaleed/nuclei-unet (a free Kaggle CPU run, 66 s: test Dice 0.8957, development Dice 0.8918). This is the same tiny U-Net (8 base filters, 64x64 input) on BBBC039 nuclei, not the original brain MRI; the test fields were used during development, so it is a demo and not a benchmark. Not a diagnostic device.
+Try it in the browser: https://nuclei-segmentation-unet.streamlit.app/ (code: https://github.com/MuhaamedKhaleed/nuclei-segmentation-demo). Upload a grayscale microscopy image, or use the built-in test-field examples with their ground truth. The trained weights are hosted for demo use at https://huggingface.co/muhamedkhaleed/nuclei-unet (a free Kaggle CPU run, 66 s: test Dice 0.8957, development Dice 0.8918). The app source is in [`demo/`](demo/) in this repository. Run it yourself:
+
+```sh
+python -m venv .venv && . .venv/bin/activate
+pip install -r demo/requirements.txt     # streamlit, tensorflow-cpu, huggingface_hub, pillow
+streamlit run demo/app.py
+```
+
+It loads the weights from Hugging Face on first start.
+
+This is the same tiny U-Net (8 base filters, 64x64 input) on BBBC039 nuclei, not the original brain MRI; the test fields were used during development, so it is a demo and not a benchmark. Not a diagnostic device.
 
 ## Quickstart (fresh clone, about 1 minute)
 
