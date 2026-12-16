@@ -13,6 +13,10 @@ Strict local image/mask validation and explicit CPU U-Net training. Missing mask
 
 The recorded 40-epoch CPU run behind the numbers above (`docs/quality-output.json`). Dice is 0 until the model starts predicting nuclei at all, then climbs; the dashed line is the official-test score.
 
+![Live demo output on the bundled example field](docs/figures/demo-example-1.png)
+
+Screenshot of the live demo running its bundled BBBC039 example field: the input, the predicted nuclei in red, and the ground-truth mask, with 22.7% of the image predicted as nuclei. This is `demo/app.py` on the same weights as the link above.
+
 ## Live demo
 
 Try it in the browser: https://nuclei-segmentation-unet.streamlit.app/ (code: https://github.com/MuhaamedKhaleed/nuclei-segmentation-demo). Upload a grayscale microscopy image, or use the built-in test-field examples with their ground truth. The trained weights are hosted for demo use at https://huggingface.co/muhamedkhaleed/nuclei-unet (a free Kaggle CPU run, 66 s: test Dice 0.8957, development Dice 0.8918). The app source is in [`demo/`](demo/) in this repository. Run it yourself:
